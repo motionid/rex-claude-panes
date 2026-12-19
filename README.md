@@ -6,7 +6,7 @@ Panes are view-only: you watch the agent's messages and one line per tool call. 
 
 ## Requirements
 
-- Claude Code, started from a Rex terminal (Rex sets `REX_SESSION` and `REX_BLOCK`)
+- Claude Code, started from a Rex terminal (Rex sets `REX_BLOCK`)
 - `rex` and `node` (≥ 20) on `PATH`
 
 Outside Rex the plugin does nothing.

@@ -144,6 +144,12 @@ test("outside Rex does nothing", async () => {
   assert.deepEqual(d.rex.calls, []);
 });
 
+test("Rex ≥ 1.0 sets only REX_BLOCK and panes still open", async () => {
+  const d = { ...deps(fakeRex()), env: { REX_BLOCK: "block:claude" } };
+  await handle("start", payload("a1"), d);
+  assert.equal(d.rex.calls[0]?.[0], "open");
+});
+
 test("bad stdin exits 0", () => {
   const r = spawnSync(process.execPath, [HOOK, "start"], { input: "not json", encoding: "utf8" });
   assert.equal(r.status, 0);
